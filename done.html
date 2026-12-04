@@ -1,0 +1,16 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>QA68 App created</title><style>body{font-family:sans-serif;max-width:760px;margin:2em auto;padding:0 1em;line-height:1.8}button{font-size:1.05em;padding:.5em 1.2em}code{background:#f1f5f9;padding:.1em .3em;word-break:break-all}.box{border:1px solid #cbd5e1;border-radius:8px;padding:1em;margin:1em 0}</style></head><body>
+<h1>App を作成しました</h1>
+<div class="box"><p>次の 1 行をコピーして、チャットに貼ってください（1 時間以内・1 回だけ有効）：</p>
+<p><code id="line">（コードがありません）</code></p></div>
+<div class="box"><p>続けて、この App を <b>lf-qa68-sandbox</b> にインストールしてください：</p>
+<p><a id="install" href="#">インストール画面を開く</a> → <b>Only select repositories</b> → <b>lf-qa68-sandbox</b> → <b>Install</b></p></div>
+<p><a href="./">最初の画面に戻る</a>（もう一方の App を作成）</p>
+<script>
+const q = new URLSearchParams(location.search);
+const code = q.get('code'), role = q.get('state');
+if (code && (role === 'reader' || role === 'writer')) {
+  document.getElementById('line').textContent = role + ' ' + code;
+  document.getElementById('install').href = 'https://github.com/apps/lf-qa68-' + role + '-5e0e/installations/new';
+}
+</script>
+</body></html>
