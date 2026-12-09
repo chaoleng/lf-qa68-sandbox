@@ -1,0 +1,44 @@
+# QA68 ② Actions measurement (LightForge deploy / rollback / workflow dispatch). Echo only; changes nothing.
+# LightForge's deploy and rollback dispatch `ref=refs/tags/<v*>` with `inputs: {}`, so every input has a default.
+name: lf-dispatch
+run-name: "lf-dispatch ${{ github.ref_name }} by ${{ github.triggering_actor }}"
+on:
+  workflow_dispatch:
+    inputs:
+      note:
+        description: free text, echoed
+        required: false
+        default: ""
+        type: string
+      dry_run:
+        description: boolean input (type check)
+        required: false
+        default: false
+        type: boolean
+      level:
+        description: choice input (value check)
+        required: false
+        default: low
+        type: choice
+        options: [low, high]
+permissions:
+  contents: read
+jobs:
+  echo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: echo the dispatch
+        env:
+          REF: ${{ github.ref }}
+          SHA: ${{ github.sha }}
+          ACTOR: ${{ github.actor }}
+          TRIGGERING_ACTOR: ${{ github.triggering_actor }}
+          EVENT: ${{ github.event_name }}
+          NOTE: ${{ inputs.note }}
+          DRY_RUN: ${{ inputs.dry_run }}
+          LEVEL: ${{ inputs.level }}
+        run: |
+          echo "ref=$REF sha=$SHA event=$EVENT"
+          echo "actor=$ACTOR triggering_actor=$TRIGGERING_ACTOR"
+          echo "inputs: note=$NOTE dry_run=$DRY_RUN level=$LEVEL"
